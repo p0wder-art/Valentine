@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Meher Jabeen 🤍</title>
+
+<style>
+body{
+margin:0;
+font-family:"Georgia",serif;
+background:linear-gradient(180deg,#fff7f9,#ffffff);
+color:#2b2b2b;
+text-align:center;
+overflow-x:hidden;
+}
+
+.container{
+max-width:760px;
+margin:auto;
+padding:70px 20px;
+}
+
+h1{
+font-size:44px;
+margin-bottom:10px;
+letter-spacing:1px;
+}
+
+.subtitle{
+opacity:0.7;
+font-style:italic;
+margin-bottom:35px;
+}
+
+.message{
+font-size:21px;
+line-height:1.9;
+}
+
+.promises{
+margin-top:55px;
+opacity:0;
+transform:translateY(40px);
+transition:1.6s;
+}
+
+.promise{
+background:white;
+margin:14px;
+padding:18px;
+border-radius:14px;
+box-shadow:0 6px 20px rgba(0,0,0,0.05);
+}
+
+button{
+padding:14px 28px;
+margin:15px;
+font-size:18px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+background:#d94b63;
+color:white;
+transition:0.25s;
+}
+
+button:hover{
+transform:scale(1.07);
+}
+
+#noBtn{
+background:#999;
+}
+
+#responseText{
+margin-top:10px;
+font-size:20px;
+opacity:0.85;
+}
+
+/* floating hearts */
+.heart{
+position:absolute;
+animation:float 9s linear infinite;
+opacity:0.5;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- soft piano music -->
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8a7e4bfa4.mp3?filename=romantic-piano-ambient-110624.mp3">
+</audio>
+
+<div class="container">
+
+<h1 id="typing"></h1>
+<div class="subtitle">The woman I should have protected better…</div>
+
+<div class="message">
+I know there were moments when you felt alone… and that is something I truly regret.
+You deserved to feel protected, supported, and safe beside me.<br><br>
+
+Meher Jabeen, this is not just an apology — it is a promise.
+A promise that I will grow stronger, listen deeper,
+and stand for you in ways I should have from the beginning.
+</div>
+
+<div class="promises" id="promiseSection">
+
+<h2>My Promises 🤍</h2>
+
+<div class="promise">I will stand beside you even when it is difficult.</div>
+<div class="promise">I will protect your peace, not just my comfort.</div>
+<div class="promise">I will choose understanding over ego.</div>
+<div class="promise">I will make you feel safe with me — always.</div>
+
+<button onclick="yesClick()">Let’s heal together ❤️</button>
+<button id="noBtn" onclick="noClick()">No…</button>
+
+<div id="responseText"></div>
+
+</div>
+
+</div>
+
+<script>
+
+/* typing animation */
+const text="Meher Jabeen 🤍";
+let i=0;
+function typing(){
+if(i<text.length){
+document.getElementById("typing").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typing,80);
+}}
+typing();
+
+/* reveal promises */
+setTimeout(()=>{
+document.getElementById("promiseSection").style.opacity=1;
+document.getElementById("promiseSection").style.transform="translateY(0)";
+},2500);
+
+/* YES button */
+function yesClick(){
+document.getElementById("responseText").innerHTML=
+"Thank you for believing in us again… I will do better, for you 🤍";
+}
+
+/* emotional NO button behaviour */
+let noCount=0;
+
+function noClick(){
+noCount++;
+
+const textBox=document.getElementById("responseText");
+const btn=document.getElementById("noBtn");
+
+if(noCount==1){
+textBox.innerHTML="Think again… please? 🤍";
+}
+else if(noCount==2){
+textBox.innerHTML="One chance… I truly want to make things right.";
+}
+else if(noCount==3){
+textBox.innerHTML="I understand your hurt… but I’m still here trying.";
+}
+else{
+textBox.innerHTML="I’ll keep choosing you, even if it takes time 🤍";
+}
+
+/* move button gently */
+btn.style.position="absolute";
+btn.style.left=(Math.random()*70+10)+"%";
+btn.style.top=(Math.random()*70+20)+"%";
+}
+
+/* floating hearts */
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="🤍";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(18+Math.random()*26)+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),9000);
+},800);
+
+</script>
+
+</body>
+</html>
